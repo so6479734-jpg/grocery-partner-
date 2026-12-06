@@ -1138,13 +1138,13 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
 
   if (!adminKeyVerified) {
     return (
-      <div className="max-w-md mx-auto rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-5">
+      <div className="max-w-md mx-auto rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 space-y-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] animate-subtle-enter">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-green-700 shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-emerald-700 shrink-0">
             <KeyRound className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Admin Access Verification</h2>
+            <h2 className="text-lg font-bold text-slate-900 font-display">Admin Access Verification</h2>
             <p className="text-xs text-slate-500">
               Enter your Special Admin Key to control orders, rates, stock, and store settings.
             </p>
@@ -1180,7 +1180,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               Special Admin Key (Khass Admin Key)
             </label>
             <div className="relative">
-              <KeyRound className="w-4 h-4 text-green-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <KeyRound className="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="gate-special-admin-key"
                 type={showUnlockKey ? 'text' : 'password'}
@@ -1188,7 +1188,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 value={unlockKeyInput}
                 onChange={(e) => setUnlockKeyInput(e.target.value)}
                 placeholder="Enter Special Admin Key"
-                className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
               />
               <button
                 type="button"
@@ -1204,7 +1204,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
           <button
             type="submit"
             disabled={unlocking || !unlockKeyInput.trim()}
-            className="w-full rounded-xl bg-green-600 py-2.5 text-xs font-semibold text-white hover:bg-green-700 disabled:opacity-50 min-h-[44px]"
+            className="w-full rounded-xl bg-emerald-600 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors disabled:opacity-50 min-h-[44px]"
           >
             {unlocking ? 'Verifying Admin Key...' : 'Unlock Admin Control Center'}
           </button>
@@ -1215,18 +1215,18 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
 
   if (!firebaseReady) {
     return (
-      <div className="rounded-2xl border border-amber-200 bg-white p-8 text-center max-w-2xl mx-auto space-y-4">
+      <div className="rounded-2xl border border-amber-200 bg-white p-8 text-center max-w-2xl mx-auto space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] animate-subtle-enter">
         <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 mx-auto">
           <Lock className="w-6 h-6" />
         </div>
-        <h2 className="text-lg font-bold text-slate-900">Admin Verification Required</h2>
+        <h2 className="text-lg font-bold text-slate-900 font-display">Admin Verification Required</h2>
         <p className="text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
           Only verified Admin accounts in Firestore can access whole-app controls, change product rates, or update stock across the Partner and Customer apps.
         </p>
         <button
           type="button"
           onClick={onRequireFirebaseAuth}
-          className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-green-700 min-h-[42px]"
+          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors min-h-[42px]"
         >
           <Shield className="w-4 h-4" />
           Connect Authorized Admin Account
@@ -1236,11 +1236,11 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-subtle-enter">
       {/* Header Summary */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 className="text-xl font-bold text-slate-900 font-display tracking-tight">
             {isGlobalAdmin
               ? 'Admin · Rates, Stock & Shop Blacklist'
               : 'Partner Oversight (Rates & Stock Managed by Admin)'}
@@ -1256,31 +1256,31 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigateTab('orders')}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[40px] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors min-h-[40px] whitespace-nowrap"
           >
-            <ShoppingBag className="w-3.5 h-3.5 text-green-600" />
+            <ShoppingBag className="w-3.5 h-3.5 text-emerald-600" />
             Orders ({orders.length})
           </button>
           <button
             type="button"
             onClick={() => onNavigateTab('products')}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[40px] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors min-h-[40px] whitespace-nowrap"
           >
-            <Package className="w-3.5 h-3.5 text-green-600" />
+            <Package className="w-3.5 h-3.5 text-emerald-600" />
             Full Catalog ({products.length})
           </button>
           <button
             type="button"
             onClick={() => onNavigateTab('customers')}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[40px] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors min-h-[40px] whitespace-nowrap"
           >
-            <Users className="w-3.5 h-3.5 text-green-600" />
+            <Users className="w-3.5 h-3.5 text-emerald-600" />
             Customers ({customersCount})
           </button>
           <button
             type="button"
             onClick={onLockAdmin}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-white px-3.5 py-2 text-xs font-semibold text-red-700 hover:bg-red-50 min-h-[40px] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-white px-3.5 py-2 text-xs font-semibold text-red-700 hover:bg-red-50 transition-colors min-h-[40px] whitespace-nowrap"
           >
             <Lock className="w-3.5 h-3.5" />
             Lock Admin
@@ -1292,7 +1292,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
         <div
           className={`rounded-xl border px-4 py-3 text-xs flex items-center justify-between gap-2 ${
             feedback.type === 'success'
-              ? 'border-green-200 bg-green-50 text-green-800'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
               : 'border-red-200 bg-red-50 text-red-700'
           }`}
         >
@@ -1311,8 +1311,8 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
       {/* Quick Operational KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         {isGlobalAdmin ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <div className="text-xs text-slate-500">Registered Shops</div>
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300 transition-colors">
+            <div className="text-xs font-medium text-slate-500">Registered Shops</div>
             <div className="mt-1.5 text-lg font-bold font-mono tabular-nums text-slate-900">
               {shops.length} shop{shops.length === 1 ? '' : 's'}
             </div>
@@ -1321,9 +1321,9 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <div className="text-xs text-slate-500">Store Availability</div>
-            <div className={`mt-1.5 text-lg font-bold ${cfgStoreOpen ? 'text-green-700' : 'text-red-600'}`}>
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300 transition-colors">
+            <div className="text-xs font-medium text-slate-500">Store Availability</div>
+            <div className={`mt-1.5 text-lg font-bold font-display ${cfgStoreOpen ? 'text-emerald-700' : 'text-red-600'}`}>
               {cfgStoreOpen ? 'Open for Customers' : 'Store Closed'}
             </div>
             <div className="text-[11px] text-slate-500 mt-0.5">
@@ -1332,8 +1332,8 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
           </div>
         )}
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4">
-          <div className="text-xs text-slate-500">Pending / Active Orders</div>
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300 transition-colors">
+          <div className="text-xs font-medium text-slate-500">Pending / Active Orders</div>
           <div className="mt-1.5 text-lg font-bold font-mono tabular-nums text-slate-900">
             {pendingOrders.length} waiting · {activeFulfillmentOrders.length} active
           </div>
@@ -1342,10 +1342,10 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4">
-          <div className="text-xs text-slate-500">Stock Health</div>
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300 transition-colors">
+          <div className="text-xs font-medium text-slate-500">Stock Health</div>
           <div className="mt-1.5 text-lg font-bold font-mono tabular-nums text-slate-900">
-            <span className={outOfStockCount > 0 ? 'text-red-600' : 'text-green-700'}>
+            <span className={outOfStockCount > 0 ? 'text-red-600' : 'text-emerald-700'}>
               {outOfStockCount} Out
             </span>
             <span className="text-slate-300 mx-1.5">·</span>
@@ -1356,8 +1356,8 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
           <div className="text-[11px] text-slate-500 mt-0.5">{products.length} total kirana SKUs</div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4">
-          <div className="text-xs text-slate-500">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300 transition-colors">
+          <div className="text-xs font-medium text-slate-500">
             {isGlobalAdmin ? 'Unsaved Rate / Stock Edits' : 'Catalog Access'}
           </div>
           <div
@@ -1377,12 +1377,14 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
 
       {/* SECTION 1: Whole-App Store & Checkout Controls (Hidden in Global Admin View-Only Oversight) */}
       {!isGlobalAdmin && (
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-5">
+      <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-          <div className="flex items-center gap-2.5">
-            <Store className="w-4 h-4 text-green-600" />
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+              <Store className="w-4 h-4" />
+            </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">Whole-App Store Controls</h3>
+              <h3 className="text-base font-bold text-slate-900 font-display">Whole-App Store Controls</h3>
               <p className="text-xs text-slate-500">
                 Changes saved here sync live to <code className="font-mono">storeSettings/main</code> for both Partner & Customer apps.
               </p>
@@ -1393,7 +1395,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
             type="button"
             disabled={savingSettings}
             onClick={() => handleSaveStoreSettings()}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-green-600 px-4 py-2 text-xs font-semibold text-white hover:bg-green-700 disabled:opacity-60 min-h-[40px] whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors disabled:opacity-60 min-h-[40px] whitespace-nowrap"
           >
             <Save className="w-3.5 h-3.5" />
             {savingSettings ? 'Saving Controls...' : 'Save Whole-App Controls'}
@@ -1411,15 +1413,15 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
             }}
             className={`p-3.5 rounded-xl border text-left transition-colors ${
               cfgStoreOpen
-                ? 'border-green-200 bg-green-50/70'
-                : 'border-red-200 bg-red-50/70'
+                ? 'border-emerald-200 bg-emerald-50/70 hover:bg-emerald-50'
+                : 'border-red-200 bg-red-50/70 hover:bg-red-50'
             }`}
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900">Store Status</span>
               <span
                 className={`text-xs font-semibold ${
-                  cfgStoreOpen ? 'text-green-700' : 'text-red-700'
+                  cfgStoreOpen ? 'text-emerald-700' : 'text-red-700'
                 }`}
               >
                 {cfgStoreOpen ? 'OPEN' : 'CLOSED'}
@@ -1439,15 +1441,15 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
             }}
             className={`p-3.5 rounded-xl border text-left transition-colors ${
               cfgAcceptingOrders
-                ? 'border-green-200 bg-green-50/70'
-                : 'border-amber-200 bg-amber-50/70'
+                ? 'border-emerald-200 bg-emerald-50/70 hover:bg-emerald-50'
+                : 'border-amber-200 bg-amber-50/70 hover:bg-amber-50'
             }`}
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900">Incoming Orders</span>
               <span
                 className={`text-xs font-semibold ${
-                  cfgAcceptingOrders ? 'text-green-700' : 'text-amber-700'
+                  cfgAcceptingOrders ? 'text-emerald-700' : 'text-amber-700'
                 }`}
               >
                 {cfgAcceptingOrders ? 'ACTIVE' : 'PAUSED'}
@@ -1467,8 +1469,8 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
             }}
             className={`p-3.5 rounded-xl border text-left transition-colors ${
               cfgAutoHideOutOfStock
-                ? 'border-green-200 bg-green-50/70'
-                : 'border-slate-200 bg-slate-50'
+                ? 'border-emerald-200 bg-emerald-50/70 hover:bg-emerald-50'
+                : 'border-slate-200 bg-slate-50 hover:bg-slate-100/70'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -1491,13 +1493,13 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
             }}
             className={`p-3.5 rounded-xl border text-left transition-colors ${
               cfgOrderSound
-                ? 'border-green-200 bg-green-50/70'
-                : 'border-slate-200 bg-slate-50'
+                ? 'border-emerald-200 bg-emerald-50/70 hover:bg-emerald-50'
+                : 'border-slate-200 bg-slate-50 hover:bg-slate-100/70'
             }`}
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                {cfgOrderSound ? <Volume2 className="w-3.5 h-3.5 text-green-700" /> : <VolumeX className="w-3.5 h-3.5 text-slate-500" />}
+                {cfgOrderSound ? <Volume2 className="w-3.5 h-3.5 text-emerald-700" /> : <VolumeX className="w-3.5 h-3.5 text-slate-500" />}
                 Order Alert Sound
               </span>
               <span className="text-xs font-semibold text-slate-800">
@@ -1518,7 +1520,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               type="text"
               value={cfgStoreName}
               onChange={(e) => setCfgStoreName(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
           <div>
@@ -1529,7 +1531,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               min="0"
               value={cfgDeliveryFee}
               onChange={(e) => setCfgDeliveryFee(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
           <div>
@@ -1540,7 +1542,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               min="0"
               value={cfgFreeAbove}
               onChange={(e) => setCfgFreeAbove(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
           <div>
@@ -1551,7 +1553,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               min="0"
               value={cfgMinOrder}
               onChange={(e) => setCfgMinOrder(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
         </div>
@@ -1566,7 +1568,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
             value={cfgAnnouncement}
             onChange={(e) => setCfgAnnouncement(e.target.value)}
             placeholder="e.g., FRESH KIRANA delivery in 30 mins · Free delivery above ₹299"
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+            className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
           />
         </div>
       </section>
@@ -1574,12 +1576,14 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
 
       {/* SECTION 1B: Multi-Shop Partner Registry & shopId Blacklist (Platform Admin) */}
       {isGlobalAdmin && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-5">
+        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div className="flex items-center gap-2.5">
-              <ShieldAlert className="w-4 h-4 text-red-600 shrink-0" />
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-200/70 flex items-center justify-center text-red-600 shrink-0">
+                <ShieldAlert className="w-4 h-4" />
+              </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-slate-900 font-display">
                   Partner Shops ({shops.length}) &amp; Shop ID Blacklist
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -1587,7 +1591,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 </p>
               </div>
             </div>
-            <span className="text-xs font-mono font-semibold text-red-700 bg-red-50 border border-red-200 px-2.5 py-1 rounded-lg self-start sm:self-center">
+            <span className="text-xs font-mono font-semibold text-red-700 bg-red-50 border border-red-200/80 px-2.5 py-1 rounded-lg self-start sm:self-center">
               {activeBlacklistedShops.length} Blacklisted
             </span>
           </div>
@@ -1595,7 +1599,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
           {/* Blacklist Any shopId Form */}
           <form
             onSubmit={handleSubmitBlacklistForm}
-            className="rounded-xl border border-red-200 bg-red-50/40 p-4 space-y-3"
+            className="rounded-xl border border-red-200/90 bg-red-50/40 p-4 space-y-3"
           >
             <div className="text-xs font-bold text-red-900 flex items-center gap-1.5">
               <Ban className="w-3.5 h-3.5 text-red-600" />
@@ -1609,7 +1613,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 onChange={(e) => setBlacklistShopIdInput(e.target.value)}
                 placeholder="Enter shopId (e.g. shop_xyz12)"
                 aria-label="Shop ID to blacklist"
-                className="px-3 py-2 rounded-xl border border-red-200 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-red-600 min-h-[40px]"
+                className="px-3 py-2 rounded-xl border border-red-200 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-red-600/20 focus:border-red-600 min-h-[40px]"
               />
               <input
                 type="text"
@@ -1618,12 +1622,12 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 onChange={(e) => setBlacklistReasonInput(e.target.value)}
                 placeholder="Reason (optional, e.g. Policy violation)"
                 aria-label="Blacklist reason"
-                className="px-3 py-2 rounded-xl border border-red-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-red-600 min-h-[40px]"
+                className="px-3 py-2 rounded-xl border border-red-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-red-600/20 focus:border-red-600 min-h-[40px]"
               />
               <button
                 type="submit"
                 disabled={busyBlacklistShopId !== null || !blacklistShopIdInput.trim()}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-50 min-h-[40px]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 transition-colors disabled:opacity-50 min-h-[40px]"
               >
                 <Ban className="w-3.5 h-3.5" />
                 {busyBlacklistShopId ? 'Applying...' : 'Blacklist Shop ID'}
@@ -1664,24 +1668,27 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                         Delivery {formatRupees(s.deliveryFee)} · Min Order {formatRupees(s.minOrderAmount)} · Free above {formatRupees(s.freeDeliveryAbove)}
                       </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <span
-                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${
-                          s.isOpen ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'
+                        className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                          s.isOpen ? 'text-emerald-700' : 'text-red-700'
                         }`}
                       >
+                        <span className={`w-1.5 h-1.5 rounded-full ${s.isOpen ? 'bg-emerald-600' : 'bg-red-600'}`} aria-hidden="true" />
                         {s.isOpen ? 'Open' : 'Closed'}
                       </span>
+                      <span className="text-slate-300" aria-hidden="true">·</span>
                       <span
-                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${
-                          s.acceptingOrders ? 'bg-green-50 text-green-700' : 'bg-amber-50 text-amber-800'
+                        className={`text-xs font-semibold ${
+                          s.acceptingOrders ? 'text-emerald-700' : 'text-amber-700'
                         }`}
                       >
                         {s.acceptingOrders ? 'Accepting' : 'Paused'}
                       </span>
+                      <span className="text-slate-300" aria-hidden="true">·</span>
                       <span
-                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${
-                          s.isActive ? 'bg-slate-100 text-slate-800' : 'bg-slate-200 text-slate-600'
+                        className={`text-xs font-medium ${
+                          s.isActive ? 'text-slate-700' : 'text-slate-500'
                         }`}
                       >
                         {s.isActive ? 'Listed' : 'Unlisted'}
@@ -1697,9 +1704,9 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                               isBlacklisted ? 'Restored by Admin' : 'Blacklisted by Admin'
                             )
                           }
-                          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border disabled:opacity-50 ${
+                          className={`ml-1 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors disabled:opacity-50 ${
                             isBlacklisted
-                              ? 'bg-white border-green-300 text-green-700 hover:bg-green-50'
+                              ? 'bg-white border-emerald-300 text-emerald-700 hover:bg-emerald-50'
                               : 'bg-red-50 border-red-200 text-red-700 hover:bg-red-100'
                           }`}
                         >
@@ -1745,7 +1752,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                       type="button"
                       disabled={busyBlacklistShopId === entry.shopId}
                       onClick={() => applyBlacklistMutation(entry.shopId, false)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-green-300 bg-white px-3 py-1.5 text-xs font-semibold text-green-700 hover:bg-green-50 disabled:opacity-50 self-start sm:self-center"
+                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors disabled:opacity-50 self-start sm:self-center"
                     >
                       <ShieldOff className="w-3.5 h-3.5" />
                       {busyBlacklistShopId === entry.shopId ? 'Updating...' : 'Unblacklist'}
@@ -1759,12 +1766,14 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
       )}
 
       {/* SECTION 2: Rate & Stock Control (Admin Exclusive; View-Only for Shop Owners) */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+      <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-          <div className="flex items-center gap-2.5">
-            <IndianRupee className="w-4 h-4 text-green-600" />
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+              <IndianRupee className="w-4 h-4" />
+            </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-slate-900 font-display">
                 {isGlobalAdmin ? 'Quick Rate, Stock & Catalog Control (Admin)' : 'Catalog Rate & Stock (View Only)'}
               </h3>
               <p className="text-xs text-slate-500">
@@ -1780,7 +1789,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               <button
                 type="button"
                 onClick={handleOpenAddProductModal}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-green-200 bg-green-50 px-3.5 py-2 text-xs font-semibold text-green-800 hover:bg-green-100 min-h-[40px] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors min-h-[40px] whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Product
@@ -1789,7 +1798,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setDrafts({})}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[40px]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors min-h-[40px]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Discard ({modifiedProducts.length})
@@ -1799,7 +1808,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 type="button"
                 disabled={savingBatch || modifiedProducts.length === 0}
                 onClick={handleSaveAllModified}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 px-4 py-2 text-xs font-semibold text-white hover:bg-green-700 disabled:opacity-50 min-h-[40px] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors disabled:opacity-50 min-h-[40px] whitespace-nowrap"
               >
                 <Save className="w-3.5 h-3.5" />
                 {savingBatch
@@ -1820,7 +1829,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search item rate or stock..."
-                className="w-full pl-10 pr-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+                className="w-full pl-10 pr-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
               />
             </div>
 
@@ -1829,7 +1838,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 value={shopFilter}
                 onChange={(e) => setShopFilter(e.target.value)}
                 aria-label="Filter rate & stock by shop"
-                className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+                className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
               >
                 <option value="all">All Shops</option>
                 {shops.map((s) => (
@@ -1844,7 +1853,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
               aria-label="Filter rate & stock by category"
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             >
               <option value="all">All Categories</option>
               {categories.map((cat) => (
@@ -1867,8 +1876,8 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => setStockFilter(tab.id)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap min-h-[34px] ${
-                    stockFilter === tab.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap min-h-[34px] transition-colors ${
+                    stockFilter === tab.id ? 'bg-[#0D241C] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {tab.label}
@@ -1880,7 +1889,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
           {/* Bulk Rate & Restock Toolbar (Admin Only) */}
           {isGlobalAdmin && (
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2 py-1 bg-slate-50">
+            <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2 py-1 bg-slate-50/80">
               <span className="text-[11px] font-semibold text-slate-600 px-1">Rate %:</span>
               <input
                 type="number"
@@ -1889,13 +1898,13 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 value={bulkPercent}
                 onChange={(e) => setBulkPercent(e.target.value)}
                 aria-label="Bulk rate adjustment percentage"
-                className="w-12 px-1.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-mono text-center focus:outline-none"
+                className="w-12 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-mono text-center focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
               />
               <button
                 type="button"
                 disabled={filteredProducts.length === 0}
                 onClick={() => applyBulkPricePercent(1)}
-                className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-green-700 hover:bg-green-50 disabled:opacity-50"
+                className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors disabled:opacity-50"
               >
                 +{bulkPercent || 0}%
               </button>
@@ -1903,13 +1912,13 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 type="button"
                 disabled={filteredProducts.length === 0}
                 onClick={() => applyBulkPricePercent(-1)}
-                className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-red-700 hover:bg-red-50 transition-colors disabled:opacity-50"
               >
                 -{bulkPercent || 0}%
               </button>
             </div>
 
-            <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2 py-1 bg-slate-50">
+            <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2 py-1 bg-slate-50/80">
               <span className="text-[11px] font-semibold text-slate-600 px-1">Rate ₹:</span>
               <input
                 type="number"
@@ -1918,13 +1927,13 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 value={bulkFixedAmount}
                 onChange={(e) => setBulkFixedAmount(e.target.value)}
                 aria-label="Bulk rate adjustment rupees"
-                className="w-14 px-1.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-mono text-center focus:outline-none"
+                className="w-14 px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-mono text-center focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
               />
               <button
                 type="button"
                 disabled={filteredProducts.length === 0}
                 onClick={() => applyBulkPriceFixed(1)}
-                className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-green-700 hover:bg-green-50 disabled:opacity-50"
+                className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors disabled:opacity-50"
               >
                 +₹{bulkFixedAmount || 0}
               </button>
@@ -1932,7 +1941,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 type="button"
                 disabled={filteredProducts.length === 0}
                 onClick={() => applyBulkPriceFixed(-1)}
-                className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                className="px-2 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-red-700 hover:bg-red-50 transition-colors disabled:opacity-50"
               >
                 -₹{bulkFixedAmount || 0}
               </button>
@@ -1942,7 +1951,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               type="button"
               disabled={filteredProducts.length === 0}
               onClick={() => applyBulkRestock('add10')}
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 min-h-[40px] whitespace-nowrap"
+              className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-50 min-h-[40px] whitespace-nowrap"
             >
               +10 Stock
             </button>
@@ -1950,7 +1959,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               type="button"
               disabled={filteredProducts.length === 0}
               onClick={() => applyBulkRestock('sub10')}
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 min-h-[40px] whitespace-nowrap"
+              className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-50 min-h-[40px] whitespace-nowrap"
             >
               -10 Stock
             </button>
@@ -1958,7 +1967,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               type="button"
               disabled={filteredProducts.length === 0}
               onClick={() => applyBulkRestock('zero')}
-              className="px-3 py-2 rounded-xl border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50 min-h-[40px] whitespace-nowrap"
+              className="px-3 py-2 rounded-xl border border-red-200 bg-red-50 text-xs font-semibold text-red-700 hover:bg-red-100 transition-colors disabled:opacity-50 min-h-[40px] whitespace-nowrap"
             >
               Set 0 Stock
             </button>
@@ -1966,7 +1975,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
               type="button"
               disabled={filteredProducts.length === 0}
               onClick={() => applyBulkRestock('restock25')}
-              className="px-3 py-2 rounded-xl border border-green-200 bg-green-50 text-xs font-semibold text-green-800 hover:bg-green-100 disabled:opacity-50 min-h-[40px] whitespace-nowrap"
+              className="px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors disabled:opacity-50 min-h-[40px] whitespace-nowrap"
             >
               Refill 0-Stock (25)
             </button>
@@ -1982,29 +1991,29 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
             <div className="h-14 rounded-xl bg-slate-100 animate-pulse" />
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-8 text-center space-y-3">
+          <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-8 text-center space-y-3">
             <p className="text-sm font-semibold text-slate-900">
               {products.length === 0 ? 'No Kirana products in Firestore yet' : 'No products match your filter'}
             </p>
             <button
               type="button"
               onClick={() => onNavigateTab('products')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 px-4 py-2 text-xs font-semibold text-white hover:bg-green-700 min-h-[40px]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors min-h-[40px]"
             >
               Open Products & Load Kirana Catalog
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto border border-slate-100 rounded-xl">
+          <div className="overflow-x-auto border border-slate-200/90 rounded-xl">
             <table className="w-full text-left border-collapse min-w-[720px]">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-600">
-                  <th className="py-2.5 px-3">Product</th>
-                  <th className="py-2.5 px-3">Rate (₹)</th>
-                  <th className="py-2.5 px-3">Stock Qty</th>
-                  <th className="py-2.5 px-3">Customer Visibility</th>
-                  <th className="py-2.5 px-3 text-right">Action</th>
+                <tr className="bg-slate-50/90 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th className="py-3 px-3.5">Product</th>
+                  <th className="py-3 px-3.5">Rate (₹)</th>
+                  <th className="py-3 px-3.5">Stock Qty</th>
+                  <th className="py-3 px-3.5">Customer Visibility</th>
+                  <th className="py-3 px-3.5 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
@@ -2017,9 +2026,9 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                   return (
                     <tr
                       key={product.id}
-                      className={modified ? 'bg-green-50/40' : 'hover:bg-slate-50/70'}
+                      className={modified ? 'bg-emerald-50/50' : 'hover:bg-slate-50/70 transition-colors'}
                     >
-                      <td className="py-2.5 px-3">
+                      <td className="py-2.5 px-3.5">
                         <div className="flex items-center gap-2.5 min-w-0">
                           {product.imageUrl ? (
                             <img
@@ -2050,7 +2059,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                                 </span>
                               )}
                               {isGlobalAdmin && (
-                                <label className="inline-flex items-center gap-1 font-semibold text-green-700 hover:underline cursor-pointer">
+                                <label className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline cursor-pointer">
                                   <Upload className="w-3 h-3" />
                                   {uploadingPhotoId === product.id ? 'Uploading...' : 'Photo (5 MB)'}
                                   <input
@@ -2071,7 +2080,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                         </div>
                       </td>
 
-                      <td className="py-2.5 px-3">
+                      <td className="py-2.5 px-3.5">
                         {!isGlobalAdmin ? (
                           <span className="font-mono tabular-nums font-semibold text-slate-900">
                             {formatRupees(product.price)}
@@ -2086,72 +2095,87 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                               value={d.price}
                               onChange={(e) => updateProductDraft(product, { price: e.target.value })}
                               aria-label={`Rate for ${product.name}`}
-                              className="w-24 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white font-mono tabular-nums text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-green-600"
+                              className="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-mono tabular-nums text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
                             />
                           </div>
                         )}
                       </td>
 
-                      <td className="py-2.5 px-3">
+                      <td className="py-2.5 px-3.5">
                         {!isGlobalAdmin ? (
                           <span
                             className={`font-mono tabular-nums font-semibold ${
-                              product.stock === 0 ? 'text-red-600' : 'text-slate-900'
+                              product.stock === 0
+                                ? 'text-red-600'
+                                : product.stock <= 5
+                                  ? 'text-amber-700'
+                                  : 'text-slate-900'
                             }`}
                           >
-                            {product.stock === 0 ? '0 (Out)' : `${product.stock} qty`}
+                            {product.stock === 0
+                              ? '0 (Out)'
+                              : product.stock <= 5
+                                ? `${product.stock} Low`
+                                : `${product.stock} qty`}
                           </span>
                         ) : (
-                          <div className="inline-flex items-center gap-1">
-                            <button
-                              type="button"
-                              disabled={draftStockNum === 0}
-                              onClick={() =>
-                                updateProductDraft(product, {
-                                  stock: String(Math.max(0, draftStockNum - 1)),
-                                })
-                              }
-                              className="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-40"
-                              aria-label={`Decrease stock for ${product.name}`}
-                            >
-                              <Minus className="w-3 h-3" />
-                            </button>
-                            <input
-                              type="number"
-                              min="0"
-                              value={d.stock}
-                              onChange={(e) => updateProductDraft(product, { stock: e.target.value })}
-                              aria-label={`Stock for ${product.name}`}
-                              className={`w-16 px-2 py-1.5 rounded-lg border bg-white font-mono tabular-nums text-xs font-semibold text-center focus:outline-none focus:ring-2 focus:ring-green-600 ${
-                                draftStockNum === 0
-                                  ? 'border-red-200 text-red-600'
-                                  : 'border-slate-200 text-slate-900'
-                              }`}
-                            />
-                            <button
-                              type="button"
-                              onClick={() =>
-                                updateProductDraft(product, {
-                                  stock: String(draftStockNum + 1),
-                                })
-                              }
-                              className="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:bg-slate-100"
-                              aria-label={`Increase stock for ${product.name}`}
-                            >
-                              <Plus className="w-3 h-3" />
-                            </button>
+                          <div className="inline-flex items-center gap-1.5">
+                            <div className="inline-flex items-center gap-1">
+                              <button
+                                type="button"
+                                disabled={draftStockNum === 0}
+                                onClick={() =>
+                                  updateProductDraft(product, {
+                                    stock: String(Math.max(0, draftStockNum - 1)),
+                                  })
+                                }
+                                className="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+                                aria-label={`Decrease stock for ${product.name}`}
+                              >
+                                <Minus className="w-3 h-3" />
+                              </button>
+                              <input
+                                type="number"
+                                min="0"
+                                value={d.stock}
+                                onChange={(e) => updateProductDraft(product, { stock: e.target.value })}
+                                aria-label={`Stock for ${product.name}`}
+                                className={`w-16 px-2 py-1.5 rounded-lg border bg-white font-mono tabular-nums text-xs font-semibold text-center focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 ${
+                                  draftStockNum === 0
+                                    ? 'border-red-300 text-red-600'
+                                    : draftStockNum <= 5
+                                      ? 'border-amber-300 text-amber-700'
+                                      : 'border-slate-300 text-slate-900'
+                                }`}
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateProductDraft(product, {
+                                    stock: String(draftStockNum + 1),
+                                  })
+                                }
+                                className="w-7 h-7 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:bg-slate-100"
+                                aria-label={`Increase stock for ${product.name}`}
+                              >
+                                <Plus className="w-3 h-3" />
+                              </button>
+                            </div>
+                            {draftStockNum > 0 && draftStockNum <= 5 && (
+                              <span className="text-[10px] font-semibold text-amber-700">Low</span>
+                            )}
                           </div>
                         )}
                       </td>
 
-                      <td className="py-2.5 px-3">
+                      <td className="py-2.5 px-3.5">
                         {!isGlobalAdmin ? (
                           <span
                             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${
                               product.stock === 0
                                 ? 'bg-red-50 text-red-700'
                                 : product.isAvailable
-                                  ? 'bg-green-50 text-green-700'
+                                  ? 'bg-emerald-50 text-emerald-700'
                                   : 'bg-slate-100 text-slate-600'
                             }`}
                           >
@@ -2168,7 +2192,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                               draftStockNum === 0
                                 ? 'bg-red-50 text-red-700 cursor-not-allowed'
                                 : d.isAvailable
-                                  ? 'bg-green-50 text-green-700 hover:bg-green-100'
+                                  ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                             }`}
                           >
@@ -2192,7 +2216,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                         )}
                       </td>
 
-                      <td className="py-2.5 px-3 text-right">
+                      <td className="py-2.5 px-3.5 text-right">
                         {!isGlobalAdmin ? (
                           <span className="text-[11px] font-semibold text-slate-500">
                             Admin Only
@@ -2205,7 +2229,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                             onClick={() => handleSaveSingleProduct(product)}
                             className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                               modified
-                                ? 'bg-green-600 text-white hover:bg-green-700'
+                                ? 'bg-emerald-600 text-white hover:bg-emerald-700'
                                 : 'bg-slate-100 text-slate-400 cursor-default'
                             }`}
                           >
@@ -2256,22 +2280,27 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
       {/* SECTION 3: Category Visibility + Live Orders Monitor */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Category Visibility Control (Admin Exclusive; View Only for Shop Owners) */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div>
-              <h3 className="text-base font-bold text-slate-900">
-                {isGlobalAdmin ? 'Category Visibility Control (Admin)' : 'Categories (View Only)'}
-              </h3>
-              <p className="text-xs text-slate-500">
-                {isGlobalAdmin
-                  ? 'Show or hide entire Kirana categories in the Customer App.'
-                  : 'Category visibility is managed by Admin.'}
-              </p>
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+                <Package className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-slate-900 font-display">
+                  {isGlobalAdmin ? 'Category Visibility Control (Admin)' : 'Categories (View Only)'}
+                </h3>
+                <p className="text-xs text-slate-500">
+                  {isGlobalAdmin
+                    ? 'Show or hide entire Kirana categories in the Customer App.'
+                    : 'Category visibility is managed by Admin.'}
+                </p>
+              </div>
             </div>
             <button
               type="button"
               onClick={() => onNavigateTab('products')}
-              className="text-xs font-semibold text-green-700 hover:underline whitespace-nowrap"
+              className="text-xs font-semibold text-emerald-700 hover:underline whitespace-nowrap"
             >
               {isGlobalAdmin ? 'Manage All' : 'View All'}
             </button>
@@ -2294,7 +2323,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                     <span
                       className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${
                         cat.isActive
-                          ? 'bg-green-50 text-green-700'
+                          ? 'bg-emerald-50 text-emerald-700'
                           : 'bg-slate-100 text-slate-600'
                       }`}
                     >
@@ -2305,9 +2334,9 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                       type="button"
                       disabled={busyCategoryId === cat.id}
                       onClick={() => handleToggleCategoryActive(cat)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[34px] whitespace-nowrap ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[34px] whitespace-nowrap transition-colors ${
                         cat.isActive
-                          ? 'bg-green-50 text-green-700 hover:bg-green-100'
+                          ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                     >
@@ -2321,12 +2350,14 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
         </section>
 
         {/* Live Orders Queue Monitor */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div className="flex items-center gap-2">
-              <Bell className="w-4 h-4 text-green-600" />
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+                <Bell className="w-4 h-4" />
+              </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-slate-900 font-display">
                   {isGlobalAdmin ? 'Live Order Queue Monitor (View Only)' : 'Live Order Queue Control'}
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -2339,7 +2370,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateTab('orders')}
-              className="text-xs font-semibold text-green-700 hover:underline whitespace-nowrap"
+              className="text-xs font-semibold text-emerald-700 hover:underline whitespace-nowrap"
             >
               All Orders
             </button>
@@ -2359,7 +2390,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                       <span className="text-slate-300">·</span>
                       <span>{order.customerName}</span>
                       <span className="text-slate-300">·</span>
-                      <span className="font-mono tabular-nums text-green-700">
+                      <span className="font-mono tabular-nums text-emerald-700">
                         {formatRupees(order.totalAmount)}
                       </span>
                     </div>
@@ -2385,7 +2416,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                           type="button"
                           disabled={busyOrderId === order.id}
                           onClick={() => handleQuickOrderAction(order.id, 'accepted')}
-                          className="px-2.5 py-1.5 rounded-lg bg-green-600 text-white text-xs font-semibold hover:bg-green-700 disabled:opacity-50"
+                          className="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-50"
                         >
                           Accept
                         </button>
@@ -2393,7 +2424,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                           type="button"
                           disabled={busyOrderId === order.id}
                           onClick={() => handleQuickOrderAction(order.id, 'rejected')}
-                          className="px-2.5 py-1.5 rounded-lg border border-red-200 text-red-700 text-xs font-semibold hover:bg-red-50 disabled:opacity-50"
+                          className="px-2.5 py-1.5 rounded-lg border border-red-200 text-red-700 text-xs font-semibold hover:bg-red-50 transition-colors disabled:opacity-50"
                         >
                           Reject
                         </button>
@@ -2404,7 +2435,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                         type="button"
                         disabled={busyOrderId === order.id}
                         onClick={() => handleQuickOrderAction(order.id, 'out_for_delivery')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-green-600 text-white text-xs font-semibold hover:bg-green-700 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-50"
                       >
                         <Truck className="w-3 h-3" />
                         Out for Delivery
@@ -2415,7 +2446,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                         type="button"
                         disabled={busyOrderId === order.id}
                         onClick={() => handleQuickOrderAction(order.id, 'delivered')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-green-600 text-white text-xs font-semibold hover:bg-green-700 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-50"
                       >
                         <Check className="w-3 h-3" />
                         Mark Delivered
@@ -2432,18 +2463,18 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
 
       {/* Inline Add Product Modal (Admin Only) */}
       {showAddModal && isGlobalAdmin && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-xl p-6 space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 space-y-4 animate-subtle-enter">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <h3 className="text-base font-bold text-slate-900">Add Product (Admin Control)</h3>
+                <h3 className="text-base font-bold text-slate-900 font-display">Add Product (Admin Control)</h3>
                 <p className="text-xs text-slate-500">Creates live SKU in products &amp; market_prices.</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
                 aria-label="Close Add Product modal"
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2458,7 +2489,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                   <select
                     value={newProdShopId}
                     onChange={(e) => setNewProdShopId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[40px]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[40px]"
                   >
                     <option value="main">main (Primary Storefront)</option>
                     {shops
@@ -2480,7 +2511,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                   required
                   value={newProdCatId}
                   onChange={(e) => setNewProdCatId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[40px]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[40px]"
                 >
                   {categories.length === 0 ? (
                     <option value="">No categories available — create one in Products</option>
@@ -2506,7 +2537,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                   value={newProdName}
                   onChange={(e) => setNewProdName(e.target.value)}
                   placeholder="e.g., Fortune Mustard Oil"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[40px]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[40px]"
                 />
               </div>
 
@@ -2521,7 +2552,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                     value={newProdPrice}
                     onChange={(e) => setNewProdPrice(e.target.value)}
                     placeholder="145"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[40px]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[40px]"
                   />
                 </div>
                 <div>
@@ -2532,7 +2563,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                     required
                     value={newProdStock}
                     onChange={(e) => setNewProdStock(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[40px]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[40px]"
                   />
                 </div>
                 <div>
@@ -2544,7 +2575,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                     value={newProdUnit}
                     onChange={(e) => setNewProdUnit(e.target.value)}
                     placeholder="1 L"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[40px]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[40px]"
                   />
                 </div>
               </div>
@@ -2557,7 +2588,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                   value={newProdSku}
                   onChange={(e) => setNewProdSku(e.target.value)}
                   placeholder="e.g., OIL-FM-1L"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[38px]"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[38px]"
                 />
               </div>
 
@@ -2565,14 +2596,14 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[40px]"
+                  className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors min-h-[40px]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingProduct || categories.length === 0}
-                  className="px-4 py-2 rounded-xl bg-green-600 text-xs font-semibold text-white hover:bg-green-700 disabled:opacity-50 min-h-[40px]"
+                  className="px-4 py-2 rounded-xl bg-emerald-600 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors disabled:opacity-50 min-h-[40px]"
                 >
                   {creatingProduct ? 'Saving...' : 'Create & Sync Product'}
                 </button>

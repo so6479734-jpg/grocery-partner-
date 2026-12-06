@@ -1143,22 +1143,27 @@ function GroceryPartnerWorkspace() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/70 text-slate-900 flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F7F9F8] text-slate-900 flex flex-col lg:flex-row">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white border-r border-slate-200 z-30">
-        <div className="h-16 px-6 flex items-center gap-3 border-b border-slate-100">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-[#0D241C] text-slate-100 border-r border-emerald-950/60 z-30">
+        <div className="h-16 px-5 flex items-center gap-3 border-b border-white/10">
           <img
             src="/src/assets/images/grocery_partner_icon_1795618351135.jpg"
             alt="Grocery Partner"
             referrerPolicy="no-referrer"
-            className="w-8 h-8 rounded-lg object-cover border border-slate-200"
+            className="w-9 h-9 rounded-xl object-cover ring-1 ring-white/20 shrink-0"
           />
-          <span className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap">
-            Grocery Partner
-          </span>
+          <div className="min-w-0">
+            <span className="block text-sm font-bold tracking-tight text-white whitespace-nowrap truncate font-display">
+              Grocery Partner
+            </span>
+            <span className="block text-[11px] text-emerald-200/75 truncate">
+              Store Operations
+            </span>
+          </div>
         </div>
 
-        <nav aria-label="Main Navigation" className="flex-1 px-3 py-5 space-y-1">
+        <nav aria-label="Main Navigation" className="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -1167,18 +1172,18 @@ function GroceryPartnerWorkspace() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[44px] ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 min-h-[44px] ${
                   active
-                    ? 'bg-green-50 text-green-700'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-emerald-500/20 text-white ring-1 ring-emerald-400/30 shadow-sm'
+                    : 'text-emerald-100/75 hover:bg-white/8 hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-3">
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-emerald-300' : 'text-emerald-200/70'}`} />
                   <span>{item.label}</span>
                 </span>
                 {item.id === 'orders' && incomingCount > 0 && (
-                  <span className="text-xs font-mono font-bold text-green-700 tabular-nums">
+                  <span className="min-w-[20px] h-5 px-1.5 rounded-md bg-emerald-500 text-white text-[11px] font-mono font-bold tabular-nums flex items-center justify-center">
                     {incomingCount}
                   </span>
                 )}
@@ -1186,27 +1191,29 @@ function GroceryPartnerWorkspace() {
             );
           })}
 
-          <button
-            type="button"
-            onClick={() => setWorkspaceMode('store')}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors min-h-[44px]"
-          >
-            <Store className="w-4 h-4 shrink-0 text-green-600" />
-            <span>Customer Storefront</span>
-          </button>
+          <div className="pt-3 mt-3 border-t border-white/10">
+            <button
+              type="button"
+              onClick={() => setWorkspaceMode('store')}
+              className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-emerald-100/80 hover:bg-white/8 hover:text-white transition-colors min-h-[44px]"
+            >
+              <Store className="w-4 h-4 shrink-0 text-emerald-400" />
+              <span>Customer Storefront</span>
+            </button>
+          </div>
         </nav>
 
-        <div className="p-4 border-t border-slate-100 space-y-3">
-          <div className="text-xs px-1">
-            <div className="font-semibold text-slate-900 truncate">{account.fullName}</div>
-            <div className="text-slate-500 truncate">
-              {displayStoreName} · <span className="font-mono">{partnerShopId}</span>
+        <div className="p-4 border-t border-white/10 bg-black/15 space-y-3">
+          <div className="px-1">
+            <div className="text-xs font-semibold text-white truncate">{account.fullName}</div>
+            <div className="text-[11px] text-emerald-200/75 truncate mt-0.5">
+              {displayStoreName} · <span className="font-mono text-emerald-300/90">{partnerShopId}</span>
             </div>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-red-700 hover:bg-red-50 transition-colors min-h-[40px]"
+            className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-red-200 hover:bg-red-500/15 hover:text-white transition-colors min-h-[40px]"
           >
             <LogOut className="w-4 h-4" />
             Secure Logout
@@ -1217,42 +1224,44 @@ function GroceryPartnerWorkspace() {
       {/* Main Column */}
       <div className="flex-1 lg:pl-64 flex flex-col min-h-screen">
         {/* Top Bar (3-zone contract, <=56px mobile height) */}
-        <header className="sticky top-0 z-20 h-14 lg:h-16 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 h-14 lg:h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <img
               src="/src/assets/images/grocery_partner_icon_1795618351135.jpg"
               alt="Grocery Partner"
               referrerPolicy="no-referrer"
-              className="w-7 h-7 rounded-lg object-cover border border-slate-200 lg:hidden shrink-0"
+              className="w-8 h-8 rounded-xl object-cover border border-slate-200 lg:hidden shrink-0"
             />
-            <h1 className="text-base lg:text-lg font-bold text-slate-900 truncate">
+            <h1 className="text-base lg:text-lg font-bold tracking-tight text-slate-900 truncate font-display">
               {pageTitles[activeTab]}
             </h1>
           </div>
 
-          <div className="hidden md:block text-xs text-slate-500 truncate">
-            {displayStoreName} · <span className="font-mono">{partnerShopId}</span>
+          <div className="hidden md:flex items-center gap-2 text-xs text-slate-500 truncate">
+            <span className="font-medium text-slate-700 truncate">{displayStoreName}</span>
+            <span className="text-slate-300" aria-hidden="true">·</span>
+            <span className="font-mono text-slate-500">{partnerShopId}</span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setWorkspaceMode('store')}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[40px] whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors min-h-[40px] whitespace-nowrap"
             >
-              <Store className="w-3.5 h-3.5 text-green-600" />
+              <Store className="w-3.5 h-3.5 text-emerald-600" />
               <span>Storefront</span>
             </button>
             <PWAInstallButton />
             <button
               type="button"
               onClick={() => setActiveTab('orders')}
-              className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors"
               aria-label="Open incoming orders"
             >
               <Bell className="w-4 h-4" />
               {incomingCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-green-600 text-white text-[10px] font-mono font-bold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold flex items-center justify-center shadow-sm">
                   {incomingCount}
                 </span>
               )}
@@ -1263,13 +1272,13 @@ function GroceryPartnerWorkspace() {
                 onClick={() => setActiveTab(activeTab === 'admin' ? 'home' : 'admin')}
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors min-h-[40px] whitespace-nowrap shrink-0 ${
                   activeTab === 'admin'
-                    ? 'border-green-600 bg-green-600 text-white hover:bg-green-700'
-                    : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
+                    ? 'border-emerald-700 bg-emerald-700 text-white hover:bg-emerald-800'
+                    : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50 hover:border-slate-300'
                 }`}
                 aria-label="Open Admin Oversight & Blacklist Center"
               >
                 <Shield
-                  className={`w-3.5 h-3.5 ${activeTab === 'admin' ? 'text-white' : 'text-green-600'}`}
+                  className={`w-3.5 h-3.5 ${activeTab === 'admin' ? 'text-white' : 'text-emerald-600'}`}
                 />
                 <span>{adminKeyVerified ? 'Admin' : 'Admin Login'}</span>
               </button>
@@ -1447,7 +1456,7 @@ function GroceryPartnerWorkspace() {
       {/* Mobile Fixed Bottom Navigation (Home, Orders, Products, Customers, Profile) */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_16px_rgba(15,23,42,0.04)] pb-safe"
       >
         <div className="grid grid-cols-5 h-16">
           {navItems.map((item) => {
@@ -1459,13 +1468,19 @@ function GroceryPartnerWorkspace() {
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 className={`relative flex flex-col items-center justify-center gap-1 min-h-[44px] transition-colors ${
-                  active ? 'text-green-700' : 'text-slate-500 hover:text-slate-900'
+                  active ? 'text-emerald-700' : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 inset-x-4 h-0.5 rounded-full bg-emerald-600"
+                  />
+                )}
                 <Icon className="w-5 h-5" />
                 <span className="text-[10px] font-semibold tracking-tight">{item.label}</span>
                 {item.id === 'orders' && incomingCount > 0 && (
-                  <span className="absolute top-1.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-green-600 text-white text-[9px] font-mono font-bold flex items-center justify-center">
+                  <span className="absolute top-1.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-emerald-600 text-white text-[9px] font-mono font-bold flex items-center justify-center">
                     {incomingCount}
                   </span>
                 )}

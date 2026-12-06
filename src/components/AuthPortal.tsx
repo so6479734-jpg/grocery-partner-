@@ -330,58 +330,61 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-white lg:grid lg:grid-cols-12">
+    <div className="min-h-screen bg-[#F7F9F8] lg:grid lg:grid-cols-12">
       {/* Left Brand Showcase (Desktop) */}
-      <div className="hidden lg:flex lg:col-span-5 relative overflow-hidden bg-slate-900 items-stretch">
+      <div className="hidden lg:flex lg:col-span-5 relative overflow-hidden bg-[#0D241C] items-stretch">
         <img
           src="/src/assets/images/category_pantry_staples_1795618351587.jpg"
           alt="Kirana store staples and provisions in Grocery Partner"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover opacity-55"
+          className="absolute inset-0 w-full h-full object-cover opacity-40 scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-slate-950/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#081913]/95 via-[#0D241C]/75 to-[#0D241C]/50" />
         <div className="relative z-10 flex flex-col justify-between p-10 text-white w-full">
           <div className="flex items-center gap-3">
             <img
               src="/src/assets/images/grocery_partner_icon_1795618351135.jpg"
               alt="Grocery Partner"
               referrerPolicy="no-referrer"
-              className="w-10 h-10 rounded-xl object-cover bg-white"
+              className="w-10 h-10 rounded-xl object-cover bg-white ring-1 ring-white/25"
             />
-            <span className="text-xl font-bold tracking-tight">Grocery Partner</span>
+            <div>
+              <span className="block text-lg font-bold tracking-tight font-display">Grocery Partner</span>
+              <span className="block text-[11px] text-emerald-200/80">FRESH KIRANA Operations</span>
+            </div>
           </div>
 
           <div className="max-w-md">
-            <h1 className="text-3xl font-bold leading-tight text-balance">
+            <h1 className="text-3xl font-bold leading-tight text-balance font-display">
               Grocery Partner &amp; Store Command Center
             </h1>
-            <p className="mt-3 text-sm text-slate-200 leading-relaxed">
+            <p className="mt-3 text-sm text-emerald-50/85 leading-relaxed">
               Manage all registered Kirana shops, control live market rates and stock, oversee real-time orders, and blacklist any non-compliant shop ID.
             </p>
-            <div className="mt-8 space-y-3 text-sm text-slate-100">
+            <div className="mt-8 space-y-3 text-sm text-emerald-50/90">
               <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Real-time Firestore order sync & instant alerts</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Two-step password + 6-digit email OTP verification</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-green-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Android PWA installable & Capacitor APK ready</span>
               </div>
             </div>
           </div>
 
-          <div className="text-xs text-slate-300">
+          <div className="pt-6 border-t border-white/10 text-xs text-emerald-200/80">
             Authorized Shop Owners Only
           </div>
         </div>
       </div>
 
       {/* Right Auth Form Panel */}
-      <div className="lg:col-span-7 flex flex-col min-h-screen bg-white">
+      <div className="lg:col-span-7 flex flex-col min-h-screen bg-white lg:rounded-l-3xl lg:shadow-[-8px_0_30px_rgba(13,36,28,0.06)]">
         {/* Top Bar with Mobile Brand & Top-Right Admin Login Option */}
         <div className="w-full flex items-center justify-between gap-4 px-5 pt-4 sm:px-8 sm:pt-5">
           <div className="flex items-center gap-2.5 lg:hidden min-w-0">
@@ -391,7 +394,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
               referrerPolicy="no-referrer"
               className="w-9 h-9 rounded-xl object-cover border border-slate-200 shrink-0"
             />
-            <span className="text-base font-bold text-slate-900 truncate">Grocery Partner</span>
+            <span className="text-base font-bold text-slate-900 truncate font-display">Grocery Partner</span>
           </div>
           <div className="hidden lg:block" aria-hidden="true" />
 
@@ -403,14 +406,14 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                 setError(null);
                 setNotice(null);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors min-h-[40px] whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all min-h-[40px] whitespace-nowrap shrink-0 ${
                 mode === 'login' || mode === 'register' || mode === 'otp'
-                  ? 'border-green-600 bg-green-600 text-white'
+                  ? 'border-emerald-700 bg-emerald-700 text-white shadow-sm'
                   : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
               }`}
               aria-label="Open Store Owner Sign In"
             >
-              <User className={`w-3.5 h-3.5 shrink-0 ${mode === 'login' || mode === 'register' || mode === 'otp' ? 'text-white' : 'text-green-600'}`} />
+              <User className={`w-3.5 h-3.5 shrink-0 ${mode === 'login' || mode === 'register' || mode === 'otp' ? 'text-white' : 'text-emerald-600'}`} />
               <span>Store Owner Sign In</span>
             </button>
             <button
@@ -420,31 +423,31 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                 setError(null);
                 setNotice(null);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors min-h-[40px] whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all min-h-[40px] whitespace-nowrap shrink-0 ${
                 mode === 'admin_login' || mode === 'admin_create'
-                  ? 'border-green-600 bg-green-600 text-white'
+                  ? 'border-emerald-700 bg-emerald-700 text-white shadow-sm'
                   : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
               }`}
               aria-label="Open Admin Login"
             >
-              <ShieldCheck className={`w-3.5 h-3.5 shrink-0 ${mode === 'admin_login' || mode === 'admin_create' ? 'text-white' : 'text-green-600'}`} />
+              <ShieldCheck className={`w-3.5 h-3.5 shrink-0 ${mode === 'admin_login' || mode === 'admin_create' ? 'text-white' : 'text-emerald-600'}`} />
               <span>Admin Login</span>
             </button>
           </div>
         </div>
 
         <div className="flex-1 flex flex-col justify-center px-5 py-6 sm:px-10 lg:px-16">
-          <div className="w-full max-w-md mx-auto">
+          <div className="w-full max-w-md mx-auto animate-subtle-enter">
             {/* Mode Tabs for Store Owner Sign In / Admin Login / Register */}
             {(mode === 'login' || mode === 'register' || mode === 'admin_login') && (
-              <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl mb-6">
+              <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100/90 border border-slate-200/70 rounded-xl mb-6">
                 <button
                   type="button"
                   onClick={() => {
                     setMode('login');
                     setError(null);
                   }}
-                  className={`py-2.5 px-2 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors min-h-[44px] whitespace-nowrap ${
+                  className={`py-2.5 px-2 text-[11px] sm:text-xs font-semibold rounded-lg transition-all min-h-[44px] whitespace-nowrap ${
                     mode === 'login' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -456,7 +459,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     setMode('admin_login');
                     setError(null);
                   }}
-                  className={`py-2.5 px-2 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors min-h-[44px] whitespace-nowrap ${
+                  className={`py-2.5 px-2 text-[11px] sm:text-xs font-semibold rounded-lg transition-all min-h-[44px] whitespace-nowrap ${
                     mode === 'admin_login' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -468,7 +471,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     setMode('register');
                     setError(null);
                   }}
-                  className={`py-2.5 px-2 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors min-h-[44px] whitespace-nowrap ${
+                  className={`py-2.5 px-2 text-[11px] sm:text-xs font-semibold rounded-lg transition-all min-h-[44px] whitespace-nowrap ${
                     mode === 'register' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -523,7 +526,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
           )}
 
           {notice && (
-            <div role="status" className="mb-5 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+            <div role="status" className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
               {notice}
             </div>
           )}
@@ -532,7 +535,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
           {mode === 'login' && (
             <form onSubmit={handleLoginSubmit} className="space-y-4">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">Sign in to your store</h2>
+                <h2 className="text-2xl font-bold text-slate-900 font-display">Sign in to your store</h2>
                 <p className="mt-1 text-sm text-slate-500">
                   Enter your User ID or Email ID and Password to receive a 6-digit Email OTP.
                 </p>
@@ -551,7 +554,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="owner_id or owner@store.com"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent min-h-[44px]"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                 </div>
               </div>
@@ -568,7 +571,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       setError(null);
                       setNotice(null);
                     }}
-                    className="text-xs font-semibold text-green-700 hover:text-green-800"
+                    className="text-xs font-semibold text-emerald-700 hover:text-emerald-800"
                   >
                     Forgot Password?
                   </button>
@@ -582,7 +585,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent min-h-[44px]"
+                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                   <button
                     type="button"
@@ -598,7 +601,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-green-600 py-3 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60 transition-colors min-h-[46px]"
+                className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors shadow-sm min-h-[46px]"
               >
                 {loading ? 'Verifying & Sending OTP...' : 'Continue & Send Email OTP'}
               </button>
@@ -621,11 +624,11 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                 Back to Store Owner Sign In
               </button>
               <div>
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-green-700 mb-1.5">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 mb-1.5">
                   <ShieldCheck className="w-4 h-4" />
                   Authorized Admin Access
                 </div>
-                <h2 className="text-2xl font-bold text-slate-900">Admin Login</h2>
+                <h2 className="text-2xl font-bold text-slate-900 font-display">Admin Login</h2>
                 <p className="mt-1 text-sm text-slate-500">
                   Enter your Admin Email/User ID, Password, and Special Admin Key to manage rates, stock, and shop ID blacklists.
                 </p>
@@ -644,7 +647,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={adminIdentifier}
                     onChange={(e) => setAdminIdentifier(e.target.value)}
                     placeholder="so6479734@gmail.com or admin_id"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent min-h-[44px]"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                 </div>
               </div>
@@ -662,7 +665,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       setError(null);
                       setNotice(null);
                     }}
-                    className="text-xs font-semibold text-green-700 hover:text-green-800"
+                    className="text-xs font-semibold text-emerald-700 hover:text-emerald-800"
                   >
                     Forgot Password?
                   </button>
@@ -676,7 +679,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={adminPassword}
                     onChange={(e) => setAdminPassword(e.target.value)}
                     placeholder="Enter your admin password"
-                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent min-h-[44px]"
+                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                   <button
                     type="button"
@@ -694,7 +697,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   Special Admin Key (Khass Admin Key)
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-green-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <KeyRound className="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     id="admin-special-key"
                     type={showSpecialAdminKey ? 'text' : 'password'}
@@ -702,7 +705,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={specialAdminKey}
                     onChange={(e) => setSpecialAdminKey(e.target.value)}
                     placeholder="Enter your Special Admin Key"
-                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-green-300 bg-green-50/30 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent min-h-[44px]"
+                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/30 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                   <button
                     type="button"
@@ -721,7 +724,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-green-600 py-3 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60 transition-colors min-h-[46px]"
+                className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors shadow-sm min-h-[46px]"
               >
                 {loading ? 'Verifying Admin Key...' : 'Sign In to Admin Control Center'}
               </button>
@@ -735,7 +738,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       setNotice(null);
                       setMode('admin_create');
                     }}
-                    className="text-xs font-semibold text-green-700 hover:text-green-800"
+                    className="text-xs font-semibold text-emerald-700 hover:text-emerald-800"
                   >
                     New setup? Create Admin Login Account
                   </button>
@@ -761,11 +764,11 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
               </button>
 
               <div>
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-green-700 mb-1.5">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 mb-1.5">
                   <ShieldCheck className="w-4 h-4" />
                   First-Time Admin Setup
                 </div>
-                <h2 className="text-2xl font-bold text-slate-900">Create Admin Login</h2>
+                <h2 className="text-2xl font-bold text-slate-900 font-display">Create Admin Login</h2>
                 <p className="mt-1 text-sm text-slate-500">
                   Create your primary Admin Login account with your Special Admin Key.
                 </p>
@@ -785,7 +788,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Store Owner"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -805,7 +808,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                         setUserId(e.target.value);
                       }}
                       placeholder="freshkirana_admin"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -831,7 +834,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                         }
                       }}
                       placeholder="so6479734@gmail.com"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -848,13 +851,13 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={mobile}
                       onChange={(e) => setMobile(e.target.value)}
                       placeholder="+91 9876543210"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-green-200 bg-green-50/70 px-3.5 py-2.5 text-xs text-green-900">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-emerald-900">
                 <strong>Authority Scope:</strong> Store Admin (Rates, Stock &amp; Shop Blacklist)
               </div>
 
@@ -871,7 +874,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
                     placeholder="Min. 8 characters"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                 </div>
                 <div>
@@ -886,7 +889,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                 </div>
               </div>
@@ -898,7 +901,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     : 'Permanent Admin Key (Khass Admin Key · Min. 6 chars)'}
                 </label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-green-600 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <KeyRound className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     id="admin-create-key"
                     type="password"
@@ -908,7 +911,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={regAdminKey}
                     onChange={(e) => setRegAdminKey(e.target.value)}
                     placeholder={hasEnvAdminKey ? 'Optional: enter ADMIN_MASTER_KEY' : 'Create permanent Admin Key'}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-green-300 bg-green-50/30 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/30 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                 </div>
                 <p className="mt-1 text-[11px] text-slate-500">
@@ -928,7 +931,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={inviteCode}
                     onChange={(e) => setInviteCode(e.target.value)}
                     placeholder="GP-XXXXXXXX"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                 </div>
               )}
@@ -936,7 +939,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-green-600 py-3 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60 transition-colors min-h-[46px]"
+                className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors shadow-sm min-h-[46px]"
               >
                 {loading ? 'Creating Admin Login...' : 'Create Admin Account & Continue'}
               </button>
@@ -959,10 +962,10 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
               </button>
 
               <div>
-                <div className="w-11 h-11 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center text-green-700 mb-3">
+                <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 mb-3">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <h2 className="text-2xl font-bold text-slate-900">Verify 6-digit Email OTP</h2>
+                <h2 className="text-2xl font-bold text-slate-900 font-display">Verify 6-digit Email OTP</h2>
                 <p className="mt-1 text-sm text-slate-500">
                   We sent a verification code to <span className="font-semibold text-slate-800">{maskedEmail}</span>.
                 </p>
@@ -986,14 +989,14 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="000000"
-                  className="w-full text-center tracking-[0.5em] font-mono text-2xl font-bold py-3 rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-green-600"
+                  className="w-full text-center tracking-[0.5em] font-mono text-2xl font-bold py-3 rounded-xl border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading || otp.length !== 6 || expirySeconds === 0}
-                className="w-full rounded-xl bg-green-600 py-3 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60 transition-colors min-h-[46px]"
+                className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors shadow-sm min-h-[46px]"
               >
                 {loading ? 'Verifying OTP...' : 'Verify & Open Dashboard'}
               </button>
@@ -1004,7 +1007,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   type="button"
                   disabled={cooldownSeconds > 0 || loading}
                   onClick={handleResendOtp}
-                  className="inline-flex items-center gap-1.5 font-semibold text-green-700 hover:text-green-800 disabled:text-slate-400"
+                  className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-800 disabled:text-slate-400"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   {cooldownSeconds > 0 ? `Resend in ${cooldownSeconds}s` : 'Resend OTP'}
@@ -1017,7 +1020,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
           {mode === 'register' && (
             <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">Register Shop Owner</h2>
+                <h2 className="text-2xl font-bold text-slate-900 font-display">Register Shop Owner</h2>
                 <p className="mt-1 text-sm text-slate-500">
                   {hasOwner
                     ? 'An authorized Owner Invite Code is required to add another admin.'
@@ -1036,7 +1039,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Alex Patel"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -1050,7 +1053,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={userId}
                       onChange={(e) => setUserId(e.target.value)}
                       placeholder="greenmarket_01"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -1067,7 +1070,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="owner@grocery.com"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -1081,7 +1084,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={mobile}
                       onChange={(e) => setMobile(e.target.value)}
                       placeholder="+1 555 234 5678"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -1097,7 +1100,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={storeName}
                       onChange={(e) => setStoreName(e.target.value)}
                       placeholder="FRESH KIRANA Store"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -1115,7 +1118,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={shopKey}
                       onChange={(e) => setShopKey(e.target.value)}
                       placeholder="Enter Shop Key (min. 6 chars)"
-                      className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                     <button
                       type="button"
@@ -1139,7 +1142,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
                     placeholder="Min. 8 characters"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                 </div>
                 <div>
@@ -1151,7 +1154,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                 </div>
               </div>
@@ -1162,7 +1165,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     Permanent Admin Key (Khass Admin Key · Min. 6 chars)
                   </label>
                   <div className="relative">
-                    <KeyRound className="w-4 h-4 text-green-600 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <KeyRound className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       id="register-admin-key"
                       type="password"
@@ -1172,7 +1175,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       value={regAdminKey}
                       onChange={(e) => setRegAdminKey(e.target.value)}
                       placeholder="Set permanent key for Admin Login"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                     />
                   </div>
                 </div>
@@ -1187,7 +1190,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                     value={inviteCode}
                     onChange={(e) => setInviteCode(e.target.value)}
                     placeholder="GP-XXXXXXXX"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                   />
                 </div>
               )}
@@ -1195,7 +1198,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-green-600 py-3 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60 transition-colors min-h-[46px]"
+                className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors shadow-sm min-h-[46px]"
               >
                 {loading ? 'Creating Owner Account...' : 'Create Authorized Account'}
               </button>
@@ -1217,7 +1220,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                 Back to Sign In
               </button>
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">Reset owner password</h2>
+                <h2 className="text-2xl font-bold text-slate-900 font-display">Reset owner password</h2>
                 <p className="mt-1 text-sm text-slate-500">
                   Enter your User ID or registered Email ID to receive a 6-digit reset OTP.
                 </p>
@@ -1230,13 +1233,13 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder="owner@store.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-green-600 py-3 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60 transition-colors min-h-[46px]"
+                className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors shadow-sm min-h-[46px]"
               >
                 {loading ? 'Sending Reset OTP...' : 'Send Reset OTP'}
               </button>
@@ -1258,7 +1261,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                 Change Account
               </button>
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">Enter OTP & new password</h2>
+                <h2 className="text-2xl font-bold text-slate-900 font-display">Enter OTP & new password</h2>
                 <p className="mt-1 text-sm text-slate-500">
                   Code sent to <span className="font-semibold text-slate-800">{maskedEmail}</span> · Expires in{' '}
                   <span className="font-mono">{formatClock(expirySeconds)}</span>
@@ -1274,7 +1277,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="000000"
-                  className="w-full text-center tracking-[0.4em] font-mono text-xl font-bold py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                  className="w-full text-center tracking-[0.4em] font-mono text-xl font-bold py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                 />
               </div>
               <div>
@@ -1286,7 +1289,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   value={resetNewPassword}
                   onChange={(e) => setResetNewPassword(e.target.value)}
                   placeholder="Min. 8 characters"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                 />
               </div>
               <div>
@@ -1298,13 +1301,13 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   value={resetConfirmPassword}
                   onChange={(e) => setResetConfirmPassword(e.target.value)}
                   placeholder="Repeat new password"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[44px]"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading || otp.length !== 6}
-                className="w-full rounded-xl bg-green-600 py-3 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60 transition-colors min-h-[46px]"
+                className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors shadow-sm min-h-[46px]"
               >
                 {loading ? 'Updating Password...' : 'Reset Password'}
               </button>
@@ -1313,7 +1316,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                   type="button"
                   disabled={cooldownSeconds > 0 || loading}
                   onClick={handleResendOtp}
-                  className="text-xs font-semibold text-green-700 hover:text-green-800 disabled:text-slate-400"
+                  className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 disabled:text-slate-400"
                 >
                   {cooldownSeconds > 0 ? `Resend OTP in ${cooldownSeconds}s` : 'Resend OTP'}
                 </button>

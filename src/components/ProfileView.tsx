@@ -328,30 +328,30 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   };
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-4xl animate-subtle-enter">
       {/* Owner Summary Card */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex items-center gap-4">
           <img
             src="/src/assets/images/owner_avatar_default_1795618351482.jpg"
             alt={account.fullName}
             referrerPolicy="no-referrer"
-            className="w-16 h-16 rounded-2xl object-cover border border-slate-200 shrink-0"
+            className="w-16 h-16 rounded-2xl object-cover border border-slate-200/80 ring-2 ring-emerald-50 shrink-0"
           />
           <div>
-            <h2 className="text-lg font-bold text-slate-900">{account.fullName}</h2>
+            <h2 className="text-lg font-bold text-slate-900 font-display">{account.fullName}</h2>
             <div className="text-xs text-slate-500 mt-0.5 flex flex-wrap items-center gap-2">
               <span className="font-mono text-slate-700">@{account.userId}</span>
               <span aria-hidden="true">·</span>
               <span>{account.email}</span>
               <span aria-hidden="true">·</span>
-              <span className="capitalize font-semibold text-green-700">
+              <span className="capitalize font-semibold text-emerald-700">
                 {account.role}
               </span>
             </div>
             <div className="text-xs text-slate-500 mt-0.5">
               {currentShop?.storeName || cleanAccountStoreName}
-              <span className="ml-2 font-semibold text-green-700">
+              <span className="ml-2 font-semibold text-emerald-700">
                 · Admin Key: {account.hasAdminKey ? 'Permanent Active' : 'Not Set'}
               </span>
             </div>
@@ -370,22 +370,26 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
       {/* Partner Shop Registration & Live Customer Checkout Availability (Shop Owners Only) */}
       {isGlobalAdmin ? (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-2">
-          <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-green-600" />
-            <h3 className="text-base font-bold text-slate-900">Admin Controls &amp; Monitoring</h3>
+        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+              <Shield className="w-4 h-4" />
+            </div>
+            <h3 className="text-base font-bold text-slate-900 font-display">Admin Controls &amp; Monitoring</h3>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
             Your Admin account monitors shops, orders, and catalogs, manages rates and stock, and can blacklist or unblacklist any Shop ID from the Admin tab. Accepting orders belongs exclusively to each Shop Owner.
           </p>
         </section>
       ) : (
-      <form onSubmit={handleSavePartnerShop} className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+      <form onSubmit={handleSavePartnerShop} className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2">
-            <Store className="w-4 h-4 text-green-600" />
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+              <Store className="w-4 h-4" />
+            </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-slate-900 font-display">
                 Partner Shop Registration &amp; Availability
               </h3>
               <p className="text-xs text-slate-500">
@@ -395,13 +399,19 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </p>
             </div>
           </div>
-          <span className={`text-xs font-semibold ${shopOpen && shopAccepting && shopActive ? 'text-green-700' : 'text-amber-700'}`}>
+          <span
+            className={`text-xs font-semibold px-2.5 py-1 rounded-lg border whitespace-nowrap self-start sm:self-center ${
+              shopOpen && shopAccepting && shopActive
+                ? 'bg-emerald-50 text-emerald-800 border-emerald-200/80'
+                : 'bg-amber-50 text-amber-800 border-amber-200/80'
+            }`}
+          >
             {shopActive ? (shopOpen && shopAccepting ? 'Live in Customer Checkout' : 'Store Paused / Closed') : 'Store Hidden'}
           </span>
         </div>
 
         {shopMsg && (
-          <div className="rounded-xl bg-green-50 border border-green-200 px-3.5 py-2 text-xs text-green-800">
+          <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2 text-xs text-emerald-900">
             {shopMsg}
           </div>
         )}
@@ -421,7 +431,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               value={shopIdInput}
               onChange={(e) => setShopIdInput(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''))}
               placeholder="sharma_kirana_01"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 disabled:bg-slate-50 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 disabled:bg-slate-50 min-h-[42px]"
             />
           </div>
           <div>
@@ -432,7 +442,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               value={shopStoreName}
               onChange={(e) => setShopStoreName(e.target.value)}
               placeholder="Sharma Kirana Store"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
           <div>
@@ -442,7 +452,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               value={shopArea}
               onChange={(e) => setShopArea(e.target.value)}
               placeholder="Sector 14, Main Market"
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
         </div>
@@ -456,7 +466,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               step="0.01"
               value={shopDeliveryFee}
               onChange={(e) => setShopDeliveryFee(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
           <div>
@@ -467,7 +477,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               step="0.01"
               value={shopFreeAbove}
               onChange={(e) => setShopFreeAbove(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
           <div>
@@ -478,7 +488,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               step="0.01"
               value={shopMinOrder}
               onChange={(e) => setShopMinOrder(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
         </div>
@@ -489,7 +499,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               type="checkbox"
               checked={shopActive}
               onChange={(e) => setShopActive(e.target.checked)}
-              className="w-4 h-4 rounded accent-green-600"
+              className="w-4 h-4 rounded accent-emerald-600"
             />
             Listed in Customer Storefront
           </label>
@@ -498,7 +508,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               type="checkbox"
               checked={shopOpen}
               onChange={(e) => setShopOpen(e.target.checked)}
-              className="w-4 h-4 rounded accent-green-600"
+              className="w-4 h-4 rounded accent-emerald-600"
             />
             Store Open
           </label>
@@ -507,7 +517,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               type="checkbox"
               checked={shopAccepting}
               onChange={(e) => setShopAccepting(e.target.checked)}
-              className="w-4 h-4 rounded accent-green-600"
+              className="w-4 h-4 rounded accent-emerald-600"
             />
             Accepting Customer Orders
           </label>
@@ -521,14 +531,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             value={shopAnnouncement}
             onChange={(e) => setShopAnnouncement(e.target.value)}
             placeholder="Delivery within 30 mins across nearby blocks"
-            className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+            className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
           />
         </div>
 
         <button
           type="submit"
           disabled={shopSaving}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-green-700 disabled:opacity-60 min-h-[42px]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors shadow-sm min-h-[42px]"
         >
           <Save className="w-3.5 h-3.5" />
           {shopSaving ? 'Syncing Shop...' : currentShop ? 'Update Shop & Sync Checkout' : 'Register Shop & Sync Checkout'}
@@ -538,13 +548,13 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Profile Details Form */}
-        <form onSubmit={handleSaveProfile} className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
-          <h3 className="text-base font-bold text-slate-900">
+        <form onSubmit={handleSaveProfile} className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <h3 className="text-base font-bold text-slate-900 font-display">
             Store &amp; Owner Details
           </h3>
 
           {profileMsg && (
-            <div className="rounded-xl bg-green-50 border border-green-200 px-3.5 py-2 text-xs text-green-800">
+            <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2 text-xs text-emerald-900">
               {profileMsg}
             </div>
           )}
@@ -561,7 +571,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
           <div>
@@ -571,7 +581,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               required
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
           <div>
@@ -583,28 +593,30 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               required
               value={storeName}
               onChange={(e) => setStoreName(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
 
           <button
             type="submit"
             disabled={profileSaving}
-            className="rounded-xl bg-green-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-green-700 disabled:opacity-60 min-h-[42px]"
+            className="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors shadow-sm min-h-[42px]"
           >
             {profileSaving ? 'Saving...' : 'Save Profile'}
           </button>
         </form>
 
         {/* Change Password Form */}
-        <form onSubmit={handleChangePassword} className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
-          <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-green-600" />
-            <h3 className="text-base font-bold text-slate-900">Change Password</h3>
+        <form onSubmit={handleChangePassword} className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+              <Lock className="w-4 h-4" />
+            </div>
+            <h3 className="text-base font-bold text-slate-900 font-display">Change Password</h3>
           </div>
 
           {pwdMsg && (
-            <div className="rounded-xl bg-green-50 border border-green-200 px-3.5 py-2 text-xs text-green-800">
+            <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2 text-xs text-emerald-900">
               {pwdMsg}
             </div>
           )}
@@ -621,7 +633,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               required
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
           <div>
@@ -632,7 +644,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               minLength={8}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
           <div>
@@ -643,14 +655,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               minLength={8}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+              className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
             />
           </div>
 
           <button
             type="submit"
             disabled={pwdSaving}
-            className="rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60 min-h-[42px]"
+            className="rounded-xl bg-[#0D241C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-950 disabled:opacity-60 transition-colors shadow-sm min-h-[42px]"
           >
             {pwdSaving ? 'Updating...' : 'Update Password'}
           </button>
@@ -659,13 +671,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
       {/* Permanent Admin Key (Khass Admin Key) Management */}
       {account.role === 'owner' && (
-        <form onSubmit={handleSaveAdminKey} className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+        <form onSubmit={handleSaveAdminKey} className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-green-600" />
-              <h3 className="text-base font-bold text-slate-900">Permanent Admin Key (Khass Admin Key)</h3>
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+                <KeyRound className="w-4 h-4" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 font-display">Permanent Admin Key (Khass Admin Key)</h3>
             </div>
-            <span className={`text-xs font-semibold ${account.hasAdminKey ? 'text-green-700' : 'text-amber-700'}`}>
+            <span className={`text-xs font-semibold ${account.hasAdminKey ? 'text-emerald-700' : 'text-amber-700'}`}>
               {account.hasAdminKey ? 'Permanent · Active' : 'Not Set'}
             </span>
           </div>
@@ -674,7 +688,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           </p>
 
           {adminKeyMsg && (
-            <div className="rounded-xl bg-green-50 border border-green-200 px-3.5 py-2 text-xs text-green-800">
+            <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2 text-xs text-emerald-900">
               {adminKeyMsg}
             </div>
           )}
@@ -693,7 +707,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 value={adminKeyPwd}
                 onChange={(e) => setAdminKeyPwd(e.target.value)}
                 placeholder="Confirm owner password"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
               />
             </div>
             <div>
@@ -705,7 +719,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 value={currentAdminKey}
                 onChange={(e) => setCurrentAdminKey(e.target.value)}
                 placeholder="Leave blank if setting first time"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
               />
             </div>
             <div>
@@ -718,7 +732,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 value={newAdminKey}
                 onChange={(e) => setNewAdminKey(e.target.value)}
                 placeholder="Min. 6 characters"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
               />
             </div>
             <div>
@@ -731,7 +745,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 value={confirmAdminKey}
                 onChange={(e) => setConfirmAdminKey(e.target.value)}
                 placeholder="Repeat Special Admin Key"
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-600 min-h-[42px]"
               />
             </div>
           </div>
@@ -739,7 +753,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <button
             type="submit"
             disabled={adminKeySaving}
-            className="rounded-xl bg-green-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-green-700 disabled:opacity-60 min-h-[42px]"
+            className="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60 transition-colors shadow-sm min-h-[42px]"
           >
             {adminKeySaving ? 'Saving Key...' : account.hasAdminKey ? 'Update Special Admin Key' : 'Set Special Admin Key'}
           </button>
@@ -747,25 +761,27 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       )}
 
       {/* Firebase, Alerts & Owner Access */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
-        <div className="flex items-center gap-2">
-          <Database className="w-4 h-4 text-green-600" />
-          <h3 className="text-base font-bold text-slate-900">Firebase Sync & Order Notifications</h3>
+      <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+            <Database className="w-4 h-4" />
+          </div>
+          <h3 className="text-base font-bold text-slate-900 font-display">Firebase Sync & Order Notifications</h3>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
-          <div className="rounded-xl bg-slate-50 p-3.5">
+          <div className="rounded-xl bg-slate-50/80 border border-slate-100 p-3.5">
             <div className="font-semibold text-slate-900">Shared Firebase Project</div>
             <div className="font-mono mt-1 text-slate-700 break-all">{FIREBASE_META.projectId}</div>
             <div className="font-mono mt-0.5 text-slate-500 break-all">DB: {FIREBASE_META.firestoreDatabaseId}</div>
           </div>
 
-          <div className="rounded-xl bg-slate-50 p-3.5 flex flex-col justify-between gap-2">
+          <div className="rounded-xl bg-slate-50/80 border border-slate-100 p-3.5 flex flex-col justify-between gap-2">
             <div>
               <div className="font-semibold text-slate-900">Firebase Auth Status</div>
               <div className="mt-1">
                 {firebaseUser ? (
-                  <span className="inline-flex items-center gap-1 text-green-700 font-semibold">
+                  <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Connected ({firebaseUser.email})
                   </span>
@@ -777,7 +793,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             <button
               type="button"
               onClick={handleConnectGoogleFirebase}
-              className="self-start rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100"
+              className="self-start rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-100 transition-colors"
             >
               {firebaseUser ? 'Switch Firebase Account' : 'Connect Firebase with Google'}
             </button>
@@ -788,7 +804,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <button
             type="button"
             onClick={handleEnablePush}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-green-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-green-700 min-h-[42px]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm min-h-[42px]"
           >
             <Bell className="w-4 h-4" />
             Enable Push Notifications
@@ -796,18 +812,18 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <button
             type="button"
             onClick={playOrderAlertChime}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[42px]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors min-h-[42px]"
           >
-            <Volume2 className="w-4 h-4 text-green-600" />
+            <Volume2 className="w-4 h-4 text-emerald-600" />
             Test Order Sound
           </button>
           {account.role === 'owner' && (
             <button
               type="button"
               onClick={handleGenerateInvite}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[42px]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors min-h-[42px]"
             >
-              <KeyRound className="w-4 h-4 text-green-600" />
+              <KeyRound className="w-4 h-4 text-emerald-600" />
               Generate Co-Owner Invite Code
             </button>
           )}
@@ -818,14 +834,14 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         )}
 
         {inviteCode && (
-          <div className="rounded-xl border border-green-200 bg-green-50 p-3.5 flex items-center justify-between gap-3">
-            <div className="text-xs text-green-900">
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 flex items-center justify-between gap-3">
+            <div className="text-xs text-emerald-900">
               Single-use 24h Invite Code: <strong className="font-mono text-sm">{inviteCode}</strong>
             </div>
             <button
               type="button"
               onClick={() => navigator.clipboard?.writeText(inviteCode)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-green-800 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 hover:underline"
             >
               <Copy className="w-3.5 h-3.5" />
               Copy
@@ -835,19 +851,21 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
       </section>
 
       {/* Customer App Sync & Android APK Instructions */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+      <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <button
           type="button"
           onClick={() => setShowIntegrationGuide((prev) => !prev)}
           className="w-full flex items-center justify-between text-left"
         >
-          <div className="flex items-center gap-2">
-            <Smartphone className="w-4 h-4 text-green-600" />
-            <span className="text-base font-bold text-slate-900">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700 shrink-0">
+              <Smartphone className="w-4 h-4" />
+            </div>
+            <span className="text-base font-bold text-slate-900 font-display">
               Customer App Sync, Firebase Config & Android APK Guide
             </span>
           </div>
-          <span className="text-xs font-semibold text-green-700">
+          <span className="text-xs font-semibold text-emerald-700">
             {showIntegrationGuide ? 'Hide' : 'View Setup'}
           </span>
         </button>
@@ -856,7 +874,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <div className="mt-4 pt-4 border-t border-slate-100 space-y-4 text-xs text-slate-700 leading-relaxed">
             <div>
               <h4 className="font-bold text-slate-900 flex items-center gap-1.5 mb-1">
-                <Shield className="w-3.5 h-3.5 text-green-600" />
+                <Shield className="w-3.5 h-3.5 text-emerald-600" />
                 1. Shared Firestore Schema (Customer App → Admin App)
               </h4>
               <p>
@@ -872,7 +890,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
             <div>
               <h4 className="font-bold text-slate-900 mb-1">2. Android APK Build (Capacitor)</h4>
-              <pre className="bg-slate-900 text-slate-100 rounded-xl p-3 overflow-x-auto font-mono text-[11px]">
+              <pre className="bg-[#0D241C] text-emerald-50 rounded-xl p-3.5 overflow-x-auto font-mono text-[11px]">
 {`npm run build
 npm install @capacitor/core @capacitor/cli @capacitor/android
 npx cap init "Grocery Partner" com.grocerypartner.admin --web-dir dist
