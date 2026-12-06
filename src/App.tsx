@@ -197,7 +197,7 @@ function GroceryPartnerWorkspace() {
         const safeStoreName =
           account.storeName && !/platform owner|all shops|global admin/i.test(account.storeName)
             ? account.storeName
-            : 'FreshKirana Store';
+            : 'FRESH KIRANA Store';
         const safeMobile = (account.mobile || '').trim().length >= 7 ? account.mobile.trim().slice(0, 25) : '0000000000';
         const existingAdminSnap = await getDoc(adminRef).catch(() => null);
         if (existingAdminSnap && existingAdminSnap.exists()) {
@@ -210,7 +210,7 @@ function GroceryPartnerWorkspace() {
             fullName: safeFullName.length >= 2 ? safeFullName : String(prev.fullName || 'Store Owner'),
             email: firebaseUser.email || String(prev.email || ''),
             mobile: safeMobile || String(prev.mobile || '0000000000'),
-            storeName: safeStoreName || prevStoreName || 'FreshKirana Store',
+            storeName: safeStoreName || prevStoreName || 'FRESH KIRANA Store',
             shopId: account.shopId || String(prev.shopId || 'main'),
             role: 'owner',
             active: true,
@@ -894,7 +894,7 @@ function GroceryPartnerWorkspace() {
         orderSoundEnabledRef.current = soundOn;
         setStoreSettings({
           id: snap.id,
-          storeName: String(data.storeName || account.storeName || 'FreshKirana Store'),
+          storeName: String(data.storeName || account.storeName || 'FRESH KIRANA Store'),
           storeOpen: Boolean(data.storeOpen ?? true),
           acceptingOrders: Boolean(data.acceptingOrders ?? true),
           deliveryFee: Number(data.deliveryFee ?? 0) || 0,
@@ -1078,7 +1078,7 @@ function GroceryPartnerWorkspace() {
       currentShop?.storeName ||
       rawAccountStore ||
       storeSettings?.storeName ||
-      'FreshKirana Store'
+      'FRESH KIRANA Store'
     );
   }, [currentShop, account, storeSettings]);
 

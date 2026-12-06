@@ -44,7 +44,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const cleanAccountStoreName =
     account.storeName && !/platform owner|all shops|global admin/i.test(account.storeName)
       ? account.storeName
-      : currentShop?.storeName || 'FreshKirana Store';
+      : currentShop?.storeName || 'FRESH KIRANA Store';
   const [fullName, setFullName] = useState(account.fullName);
   const [mobile, setMobile] = useState(account.mobile);
   const [storeName, setStoreName] = useState(cleanAccountStoreName);

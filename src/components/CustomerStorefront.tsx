@@ -242,7 +242,7 @@ export const CustomerStorefront: React.FC<CustomerStorefrontProps> = ({
         const data = snap.data();
         setLegacySettings({
           id: snap.id,
-          storeName: String(data.storeName || 'FreshKirana Store'),
+          storeName: String(data.storeName || 'FRESH KIRANA Store'),
           storeOpen: Boolean(data.storeOpen ?? true),
           acceptingOrders: Boolean(data.acceptingOrders ?? true),
           deliveryFee: Number(data.deliveryFee ?? 0) || 0,
@@ -467,7 +467,7 @@ export const CustomerStorefront: React.FC<CustomerStorefrontProps> = ({
       mapped.push({
         shopId: 'main',
         ownerUid: '',
-        storeName: 'FreshKirana Store',
+        storeName: 'FRESH KIRANA Store',
         area: 'Neighborhood Kirana',
         isOpen: true,
         acceptingOrders: true,
@@ -970,12 +970,12 @@ export const CustomerStorefront: React.FC<CustomerStorefrontProps> = ({
           <div className="flex items-center gap-2.5 min-w-0 shrink-0">
             <img
               src="/src/assets/images/grocery_partner_icon_1795618351135.jpg"
-              alt="FreshKirana Storefront"
+              alt="FRESH KIRANA Storefront"
               referrerPolicy="no-referrer"
               className="w-8 h-8 rounded-lg object-cover border border-slate-200 shrink-0"
             />
-            <span className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap">
-              FreshKirana
+            <span className="text-base font-bold tracking-wide text-slate-900 whitespace-nowrap">
+              FRESH KIRANA
             </span>
           </div>
 
@@ -1077,7 +1077,7 @@ export const CustomerStorefront: React.FC<CustomerStorefrontProps> = ({
           <section className="rounded-2xl border border-slate-200 bg-slate-50 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1 max-w-2xl">
               <h1 className="text-xl font-bold text-slate-900">
-                Order Fresh Kirana &amp; Daily Groceries Online
+                Order FRESH KIRANA &amp; Daily Groceries Online
               </h1>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Sign in with Google to browse live partner stores, check real-time market prices &amp; stock, place orders, and track delivery status instantly.

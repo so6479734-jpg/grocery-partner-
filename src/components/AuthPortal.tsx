@@ -71,7 +71,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
   const [userIdEdited, setUserIdEdited] = useState(false);
   const [email, setEmail] = useState('');
   const [mobile, setMobile] = useState('');
-  const [storeName, setStoreName] = useState('FreshKirana Store');
+  const [storeName, setStoreName] = useState('FRESH KIRANA Store');
   const [shopKey, setShopKey] = useState('');
   const [showShopKey, setShowShopKey] = useState(false);
   const [regAdminKey, setRegAdminKey] = useState('');
@@ -225,7 +225,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
         userId: effectiveUserId,
         email,
         mobile,
-        storeName: storeName.trim() || 'FreshKirana Store',
+        storeName: storeName.trim() || 'FRESH KIRANA Store',
         isPlatformAdmin: isPlatformCreate,
         shopKey: isPlatformCreate ? undefined : shopKey.trim() || undefined,
         adminKey: !hasEnvAdminKey && regAdminKey.trim() ? regAdminKey.trim() : undefined,
@@ -1096,7 +1096,7 @@ export const AuthPortal: React.FC<AuthPortalProps> = ({
                       type="text"
                       value={storeName}
                       onChange={(e) => setStoreName(e.target.value)}
-                      placeholder="FreshKirana Store"
+                      placeholder="FRESH KIRANA Store"
                       className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[44px]"
                     />
                   </div>

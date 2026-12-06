@@ -116,7 +116,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
   const [unlocking, setUnlocking] = useState(false);
   const [unlockError, setUnlockError] = useState<string | null>(null);
   // Whole-app store settings form state
-  const [cfgStoreName, setCfgStoreName] = useState(storeSettings?.storeName || storeName || 'FreshKirana Store');
+  const [cfgStoreName, setCfgStoreName] = useState(storeSettings?.storeName || storeName || 'FRESH KIRANA Store');
   const [cfgStoreOpen, setCfgStoreOpen] = useState(storeSettings?.storeOpen ?? true);
   const [cfgAcceptingOrders, setCfgAcceptingOrders] = useState(storeSettings?.acceptingOrders ?? true);
   const [cfgDeliveryFee, setCfgDeliveryFee] = useState(String(storeSettings?.deliveryFee ?? 25));
@@ -1565,7 +1565,7 @@ export const AdminControlView: React.FC<AdminControlViewProps> = ({
             maxLength={300}
             value={cfgAnnouncement}
             onChange={(e) => setCfgAnnouncement(e.target.value)}
-            placeholder="e.g., Fresh Kirana delivery in 30 mins · Free delivery above ₹299"
+            placeholder="e.g., FRESH KIRANA delivery in 30 mins · Free delivery above ₹299"
             className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[42px]"
           />
         </div>
