@@ -1,0 +1,6 @@
+{
+  "name": "Grocery Partner",
+  "description": "Real-time grocery store owner and admin console for order fulfillment, inventory management, customer directory, sales reports, and email OTP security.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

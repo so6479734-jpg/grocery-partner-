@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: freshkirana-grocery-platform
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: NODE_ENV=production node server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.20.0
+      - key: OTP_SECRET
+        generateValue: true
+      - key: ADMIN_MASTER_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "true"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        value: "FreshKirana <no-reply@freshkirana.app>"
+      - key: VITE_FIREBASE_VAPID_KEY
+        sync: false
